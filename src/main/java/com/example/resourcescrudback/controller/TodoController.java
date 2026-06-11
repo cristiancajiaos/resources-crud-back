@@ -2,8 +2,10 @@ package com.example.resourcescrudback.controller;
 
 import com.example.resourcescrudback.entity.Todo;
 import com.example.resourcescrudback.service.TodoService;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,5 +22,10 @@ public class TodoController {
   @PostMapping
   public Todo createOrUpdateTodo(@RequestBody Todo todo) {
     return todoService.createOrUpdateTodo(todo);
+  }
+
+  @GetMapping
+  public List<Todo> getAllTodos() {
+    return todoService.getAllTodos();
   }
 }
